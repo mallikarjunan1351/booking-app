@@ -2,7 +2,13 @@ import { type ButtonHTMLAttributes, forwardRef } from 'react';
 import { motion } from 'framer-motion';
 import styles from './Button.module.css';
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+// Omit props that conflict with Framer Motion's event handlers
+type MotionSafeButtonProps = Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    'onDrag' | 'onDragStart' | 'onDragEnd' | 'onAnimationStart'
+>;
+
+interface ButtonProps extends MotionSafeButtonProps {
     variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
     size?: 'sm' | 'md' | 'lg';
     fullWidth?: boolean;
