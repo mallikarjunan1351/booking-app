@@ -1,0 +1,28 @@
+.layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex: 1;
+    padding-bottom: 80px;
+    /* Space for bottom nav */
+}
+
+@media (min-width: 768px) {
+    .main {
+        padding-top: 73px;
+        /* Space for header */
+        padding-bottom: 0;
+    }
+}
+
+.main.noNav {
+    padding-bottom: 0;
+    padding-top: 0;
+}
+
+.content {
+    min-height: 100%;
+}
